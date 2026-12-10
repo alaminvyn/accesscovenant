@@ -1,0 +1,28 @@
+{
+  "name": "accesscovenant",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test:frontend": "node tests/frontend/browser.mjs"
+  },
+  "dependencies": {
+    "@genlayer/transaction-kit": "0.1.0-rc.1",
+    "@genlayer/transaction-kit-react": "0.1.0-rc.1",
+    "genlayer-js": "2.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.1.0",
+    "typescript": "~5.7.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "axe-core": "^4.10.0",
+    "playwright-core": "^1.52.0"
+  },
+  "packageManager": "pnpm@11.25.0"
+}
