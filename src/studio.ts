@@ -1,9 +1,9 @@
 import { studionet } from "genlayer-js/chains";
 import { TransactionHashVariant } from "genlayer-js/types";
 
-export const CONTRACT = "0x6f8762af72a2646d000fC101A2Ff81322108be0d";
-export const DEPLOYMENT = "0xa97c76632c8165a91b58a4d9de889deb7da9d007ff5ac35e1f5f8d0dc02cc37";
-export const REPORT = "https://www.adobe.com/trust/accessibility/conformance/adobe-developer-distribution-2026-acr.html";
+export const CONTRACT = "0x6F1b4148e601d03E87a889E9D1515A1352c85B20";
+export const DEPLOYMENT = "0x76af21b04b59515e46d43979df0d16387ffd46c44d7f64ef8b134080de442eb0";
+export const REPORT = "https://docs.oracle.com/en/corporate/accessibility/templates/fa-1431.html";
 export const validCaseId = (id: string) => /^[A-Za-z0-9_-]{1,64}$/.test(id);
 export const chain = studionet;
 

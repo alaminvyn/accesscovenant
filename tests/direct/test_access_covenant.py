@@ -97,6 +97,25 @@ def test_invalid_evidence_url_rejected(deployed, direct_vm):
         deployed.assess("case-x", URL + "?redirect=elsewhere")
 
 
+@pytest.mark.parametrize("date,accepted", [("May 6, 2026", True), ("May 6, 2025", False)])
+def test_rendered_adobe_product_date(deployed, direct_vm, date, accepted):
+    header = (
+        "Adobe Accessibility Conformance Report International Edition\n\n"
+        "Product Information\n\nName of Product/Version: Adobe Developer Distribution\n"
+        f"Date: {date}\n"
+    )
+    mock_report(direct_vm, report(CONTRAST_SUPPORT).replace(HEADER, header, 1))
+    mock_model(direct_vm, model_output("supported", CONTRAST_SUPPORT))
+
+    deployed.assess("adobe-format", URL)
+    case = deployed.get_case("adobe-format")
+    assert case["verdict"] == ("SATISFIED" if accepted else "REVIEW REQUIRED")
+    assert len(case["evidence_digest"]) == (64 if accepted else 0)
+    if not accepted:
+        assert "header or criterion" in case["evidence_excerpt"]
+    assert direct_vm.run_validator() is True
+
+
 @pytest.mark.parametrize("invalid", ["json", "scope", "excerpt", "duplicate"])
 def test_malformed_model_output(deployed, direct_vm, invalid):
     mock_report(direct_vm, report(CONTRAST_SUPPORT))
@@ -117,13 +136,16 @@ def test_malformed_model_output(deployed, direct_vm, invalid):
     assert direct_vm.run_validator() is True
 
 
-@pytest.mark.parametrize("unavailable_text", ["", HEADER + "Report temporarily inaccessible"])
-def test_unavailable_evidence(deployed, direct_vm, unavailable_text):
+@pytest.mark.parametrize(
+    "unavailable_text,reason",
+    [("", "retrieval unavailable"), (HEADER + "Report temporarily inaccessible", "header or criterion")],
+)
+def test_unavailable_evidence(deployed, direct_vm, unavailable_text, reason):
     mock_report(direct_vm, unavailable_text)
     deployed.assess("case-x", URL)
     case = deployed.get_case("case-x")
     assert case["verdict"] == "REVIEW REQUIRED"
-    assert "unavailable" in case["evidence_excerpt"]
+    assert reason in case["evidence_excerpt"]
     assert case["evidence_digest"] == ""
     assert json.loads(case["findings"]) == []
     assert direct_vm.run_validator() is True

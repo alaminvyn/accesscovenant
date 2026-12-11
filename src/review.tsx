@@ -7,7 +7,7 @@ import type { CaseRecord } from "./studio";
 type Hex = `0x${string}`;
 type Prepared = { quote: PolicyQuote; account: Hex; id: string; expires: number };
 type Submission = { hash: Hex; id: string };
-const SESSION_KEY = "accesscovenant.studionet.assessment";
+const SESSION_KEY = "accesscovenant.studionet.v3.assessment";
 const errorText = (error: unknown) => error instanceof Error ? error.message.slice(0, 220) : "The request failed.";
 const transaction = (id: string): SubmitInput => ({ kind: "write", address: CONTRACT, method: "assess", args: [id, REPORT] });
 
@@ -38,7 +38,7 @@ async function wallet(): Promise<{ provider: Eip1193Provider; account: Hex }> {
 }
 
 export function Review() {
-  const [id, setId] = useState("");
+  const [id, setId] = useState("oracle-live-01");
   const [record, setRecord] = useState<{ id: string; value: CaseRecord } | null>(null);
   const [readStatus, setReadStatus] = useState("");
   const [txStatus, setTxStatus] = useState("");

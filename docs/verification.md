@@ -1,31 +1,23 @@
 # Verification and release status
 
-## Deployment evidence
+The owner supplied the following authenticated Hosted Studionet Studio receipt and finalized readback. Live browser readback depends on Studionet availability.
 
-| Field | Recorded value |
+| Item | Evidence |
 | --- | --- |
 | Network | Hosted Studionet, chain 61999 |
-| Studio | v0.123.8 |
-| Contract | `0x6f8762af72a2646d000fC101A2Ff81322108be0d` |
-| Deployment transaction | `0xa97c76632c8165a91b58a4d9de889deb7da9d007ff5ac35e1f5f8d0dc02cc37` |
-| Owner authenticated receipt | FINALIZED, execution SUCCESS |
-| Prior contract suite | 13 direct-mode cases passed |
-| Live Adobe assessment | Pending |
-| Live finalized readback | Pending |
+| V3 contract | `0x6F1b4148e601d03E87a889E9D1515A1352c85B20` |
+| Deployment | `0x76af21b04b59515e46d43979df0d16387ffd46c44d7f64ef8b134080de442eb0` — FINALIZED / SUCCESS |
+| Assessment | `0x8a5c69a44c3c27478c60d7aa5dbf5307bfacea1e2b5392a7432a7786ce9759fc` — FINALIZED / SUCCESS |
+| Case | `oracle-live-01`, found true, REVIEW REQUIRED |
+| Finding 1.3.4 | unclear |
+| Finding 1.4.3 | supported |
+| Evidence digest | `10dbd50d5223047ffa1a0fd3b3699077bd164d68a69e9bcc5e965a5528cc7ac8` |
 
-## Local verification
+The digest matched an independent Oracle retrieval simulation. The application displays the owner's saved readback separately from an on-demand finalized read. The assessment evaluates Oracle's published evidence, not the product itself.
 
-The production build passed TypeScript checking and Vite bundling. Local Chrome passed layout checks at 1440, 768, 390, and 320 CSS pixels, axe WCAG 2.0/2.1 A/AA checks, keyboard focus, and reduced motion. Browser tests also passed for finalized lookup, missing cases, RPC failure, missing wallet, and wrong chain. Local screenshots are in `artifacts/frontend/`.
+## Prior evidence
 
-The browser suite uses synthetic RPC responses with all external requests intercepted. These responses are test artifacts. Each mocked contract read asserts the deployed address and the SDK's `latest-final` selector. The logo is an opaque RGB PNG, 1024 × 1024 pixels and 69,890 bytes, rasterized from the preserved SVG.
-
-## Transaction and security review
-
-- Reads use GenLayerJS 2.2.0. Writes use the official Transaction Kit core with an injected wallet. The app checks account, chain, case ID, quote expiry, and refreshed network policy before asking for wallet confirmation.
-- The quote uses network defaults. A representative Hosted Studionet assessment has not executed, so measured fee allocations and live Transaction Kit compatibility remain unverified.
-- The app fixes the target contract and Adobe URL, renders returned evidence as text, validates the result shape, and distinguishes a failed read from a missing case. Authorization and durable replay protection are enforced by the deployed contract. Transaction tracking metadata uses session storage with no credentials.
-- Prior direct Hosted Studionet requests returned HTTP 403 in this environment. This release contains no substitute live assessment data.
-
-## Live completion evidence
-
-Record the assessment transaction hash, finalized execution result, case ID and independent finalized `get_case` readback. Confirm both criterion excerpts and a nonempty evidence digest. Publish only with owner approval. Anonymous hosted access and hosted desktop and mobile checks remain publication steps.
+- Adobe V1 contract `0x6f8762af72a2646d000fC101A2Ff81322108be0d`, case `adobe-live-01`, transaction `0xe447b85ae17341b5d295ce760d1a47bc7d6fc00aa8d1146bbcc24a8b11c6bd3a`. Owner reported FINALIZED / SUCCESS and REVIEW REQUIRED due to unavailable or missing evidence.
+- Adobe V2 contract `0x4Ed36b1B5c08b9ABd419f003a65bC76BD1ED8837`, case `adobe-live-02`. Owner reported FINALIZED / SUCCESS and REVIEW REQUIRED due to retrieval unavailable.
+- A read-only Hosted Studionet leader simulation retrieved Oracle's report and produced a matching digest. Seven V3 direct-mode tests passed using mocked web and model responses. These are distinct from the finalized Studio assessment.
+- Public-testnet consensus, production wallet submission, and live demonstrations of all three verdicts have not been verified.

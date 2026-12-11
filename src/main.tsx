@@ -19,7 +19,7 @@ function App() {
           <img src="/brand/logo.svg" alt="" aria-hidden="true" />
           <span>ACCESS<span className="brand-light">COVENANT</span></span>
         </a>
-        <div className="network"><i /> HOSTED STUDIONET <span>·</span> LIVE READS PENDING</div>
+        <div className="network"><i /> HOSTED STUDIONET <span>·</span> OWNER-VERIFIED RECORD</div>
         <a className="top-link" href="#method">Method <span aria-hidden="true">↗</span></a>
       </header>
 
@@ -52,22 +52,29 @@ function App() {
 
       <section className="assessment" id="assessment">
         <div className="section-head">
-          <div><p className="eyebrow">01 — CURRENT CASE</p><h2>Adobe Developer Distribution</h2></div>
-          <div className="pending"><span className="pending-dot" /> AWAITING LIVE ASSESSMENT</div>
+          <div><p className="eyebrow">01 — CURRENT CASE</p><h2>Oracle Fusion Cloud Field Service 26B</h2></div>
+          <div className="pending"><span className="pending-dot" /> FINALIZED · OWNER-VERIFIED</div>
         </div>
         <div className="case-row">
           <div className="source-card">
             <div className="card-top"><span>SOURCE DOCUMENT</span><span>01 / HTML</span></div>
             <h3>Accessibility<br />Conformance Report</h3>
-            <p>Adobe Developer Distribution<br />Report date · May 2026</p>
+            <p>Oracle Fusion Cloud Field Service 26B<br />Report date · May 2026</p>
             <a href={reportUrl} target="_blank" rel="noreferrer">Open vendor report <span>↗</span></a>
           </div>
           <div className="requirements">
-            <div className="card-top"><span>REQUIREMENT SET</span><span>IMMUTABLE / V1</span></div>
-            <article><span className="criterion">1.3.4</span><div><h3>Orientation</h3><p>Interface remains operable in either screen orientation.</p></div><span className="status pending-status">PENDING</span></article>
-            <article><span className="criterion">1.4.3</span><div><h3>Contrast (Minimum)</h3><p>Text meets minimum contrast thresholds in scope.</p></div><span className="status pending-status">PENDING</span></article>
-            <div className="verdict-bar"><span>CONSENSUS VERDICT</span><b>—</b><small>Awaiting evidence evaluation</small></div>
+            <div className="card-top"><span>REQUIREMENT SET</span><span>IMMUTABLE / V3</span></div>
+            <article><span className="criterion">1.3.4</span><div><h3>Orientation</h3><p>Interface remains operable in either screen orientation.</p></div><span className="status pending-status">UNCLEAR</span></article>
+            <article><span className="criterion">1.4.3</span><div><h3>Contrast (Minimum)</h3><p>Text meets minimum contrast thresholds in scope.</p></div><span className="status pending-status">SUPPORTED</span></article>
+            <div className="verdict-bar"><span>CONSENSUS VERDICT</span><b>REVIEW REQUIRED</b><small>At least one mandatory criterion has insufficient evidence</small></div>
           </div>
+        </div>
+        <div className="notice">
+          <p>Saved owner-verified finalized Studio readback · oracle-live-01</p>
+          <p>1.3.4 · The product was tested for : Text is displayed in both device orientations without loss of functionality or visibility of the text. A fixed display orientation is required for essential functionality.</p>
+          <p>1.4.3 · The product was tested for: Large-scale text and images of large-scale text have a contrast ratio of at least 3:1 Other text and images of text have a contrast ratio of at least 4.5:1</p>
+          <p>Evidence digest <code>10dbd50d5223047ffa1a0fd3b3699077bd164d68a69e9bcc5e965a5528cc7ac8</code></p>
+          <p>Assessment transaction <code>0x8a5c69a44c3c27478c60d7aa5dbf5307bfacea1e2b5392a7432a7786ce9759fc</code> · FINALIZED / SUCCESS</p>
         </div>
       </section>
 
