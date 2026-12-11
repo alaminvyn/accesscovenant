@@ -20,4 +20,10 @@ The digest matched an independent Oracle retrieval simulation. The application d
 - Adobe V1 contract `0x6f8762af72a2646d000fC101A2Ff81322108be0d`, case `adobe-live-01`, transaction `0xe447b85ae17341b5d295ce760d1a47bc7d6fc00aa8d1146bbcc24a8b11c6bd3a`. Owner reported FINALIZED / SUCCESS and REVIEW REQUIRED due to unavailable or missing evidence.
 - Adobe V2 contract `0x4Ed36b1B5c08b9ABd419f003a65bC76BD1ED8837`, case `adobe-live-02`. Owner reported FINALIZED / SUCCESS and REVIEW REQUIRED due to retrieval unavailable.
 - A read-only Hosted Studionet leader simulation retrieved Oracle's report and produced a matching digest. Seven V3 direct-mode tests passed using mocked web and model responses. These are distinct from the finalized Studio assessment.
-- Public-testnet consensus, production wallet submission, and live demonstrations of all three verdicts have not been verified.
+- Public-testnet consensus and live demonstrations of all three verdicts have not been verified.
+
+## Production wallet lifecycle
+
+The authorized reviewer submitted `oracle-live-02` through the production website on V3. Studionet returned transaction `0x2a5f557e25ea86893300281c90bb088f79a900b22fad5faaae0b2f42932cc124`. The receipt's transaction ID and decoded calldata matched the V3 contract, case ID and Oracle report URL. Its status was FINALIZED and the leader execution returned successfully, but the consensus result was MAJORITY_DISAGREE (undetermined). Both finalized and latest nonfinal reads returned `found: false`. The existing `oracle-live-01` record remained readable.
+
+The frontend now checks the consensus outcome on the Studionet receipt and requires a successful finalized case read before reporting a verified assessment. This transaction demonstrates production wallet submission and a finalized disagreement. A successfully committed assessment submitted through the production wallet still has to be demonstrated.

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Eip1193Provider, PolicyQuote, SubmitInput } from "@genlayer/transaction-kit";
-import { chain, CONTRACT, REPORT, readCase, validCaseId } from "./studio";
+import { chain, CONTRACT, REPORT, finalizedAssessmentError, readAssessmentReceipt, readCase, validCaseId } from "./studio";
 import type { CaseRecord } from "./studio";
 
 type Hex = `0x${string}`;
@@ -62,11 +62,12 @@ export function Review() {
     const value = await readCase(caseId);
     if (value) setRecord({ id: caseId, value });
     setReadStatus(value ? "Finalized case received." : "No finalized case found for this ID.");
+    return value;
   }
 
   function read(event: FormEvent) {
     event.preventDefault();
-    void work(() => lookup(id.trim()), message => setReadStatus("Record unavailable. " + message));
+    void work(async () => { await lookup(id.trim()); }, message => setReadStatus("Record unavailable. " + message));
   }
 
   function quote() {
@@ -94,16 +95,23 @@ export function Review() {
     const result = await kit.track(pending.hash, update => {
       setTxStatus("Transaction " + (update.statusName || update.phase) + " · " + pending.id);
     }, { until: "finalized" });
-    if (result.phase !== "finalized" || result.successful !== true) {
-      setTxStatus("Finalized · Execution " + (result.executionResultName || "could not be verified") + ".");
+    if (result.phase !== "finalized") {
+      setTxStatus("Transaction finality could not be verified.");
       return;
     }
-    setTxStatus("Finalized · Execution succeeded. Checking stored result…");
+    setTxStatus("Finalized · Checking consensus and stored result…");
     try {
-      await lookup(pending.id);
-      setTxStatus("Finalized · Execution succeeded. Check the finalized record below.");
+      const error = finalizedAssessmentError(await readAssessmentReceipt(pending.hash));
+      if (error) {
+        setTxStatus(error);
+        return;
+      }
+      const value = await lookup(pending.id);
+      setTxStatus(value
+        ? "Finalized · Assessment verified in contract state."
+        : "Finalized · Consensus accepted the assessment, but the case is missing from finalized state.");
     } catch (error) {
-      setTxStatus("Finalized · Execution succeeded. Finalized readback is unavailable.");
+      setTxStatus("Finalized · Consensus or case verification is unavailable.");
       setReadStatus(errorText(error));
     }
   }
